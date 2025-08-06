@@ -1,0 +1,145 @@
+%the manin function to create your entier GUI window.
+function Audio_Signal_Visualizer()
+
+f = figure('Name','Audio_Signal_Visualizer','Position',[150, 100, 1200, 800]);
+
+
+
+%creating the axis for the time and frequency domian:
+
+%time domain:
+ax1 = axes('Parent', f,'Units','pixels','Position',[80, 500, 400, 250]);
+
+%frequency domain:
+ax2 = axes('Parent', f,'Units','pixels','Position',[600, 500, 400, 250]);
+
+
+
+
+%create the buttons for the GUI:
+% the buttons that we need are:
+% 1.  load Audio
+% 2. Play Audio
+% 3. pause/stop button.
+
+% 1. Load Audio:
+uicontrol('Style','pushbutton','String','Load Audio','Position',[300, 400, 150, 50],'Callback',@LoadAudio)
+
+% 2. Play Audio:
+uicontrol('Style','pushbutton','String','Play Audio','Position',[500, 400, 150, 50],'Callback',@PlayAudio)
+
+% 3. Pause/play:
+uicontrol('Style','pushbutton','String','Pause/Play','Position',[700, 400, 150, 50],'Callback',@Pause_Play)
+
+
+
+
+% we created these 3 functions becuse audioData will save the audio file we
+% give it.
+% Fs -The sampling rate of the audio (needed for playback and plotting time axis).
+%player -An audioplayer object (used for controlling playback, pause, resume).
+
+audioData = [];
+Fs = 0;
+player = [];
+
+function LoadAudio(~,~)
+
+    [file, ~] = uigetfile('*.wav', 'Select an Audio File');  % uigetfile will ask the user to select a .Wav file by asking "select an audiofile)
+    if file == 0 % if the user do not select anything then it will just do nothing or return zero.
+        return; % Stop if user cancels
+    end
+
+
+
+   [audioData, Fs] = audioread('handel.wav');
+ 
+    if size(audioData, 2) > 1
+            audioData = mean(audioData, 2);
+    end
+
+     player = audioplayer(audioData, Fs); % Create player
+
+    % now to load the file matlab needs to know the entier pth way on where this file is located in your computer.
+    %fullfile() does this for you.
+    %audioreader needs the full file pathway and name to be able to upload
+    %the file in to matlab.
+    %the uploaded file will give yoou two outputs. 
+        %1. an audioDate: this is  your signal in numerical form.
+        %2. Fe : the frequency of the signal.
+
+        %both of which is used to plot the signal correctly.
+    
+               
+
+    
+    %time vector so that we can plot the y-axis of the plot in Ax1.
+    % this is a time axis:
+    t = (0:length(audioData)-1) / Fs; % Create time vector
+    plot(ax1, t, audioData); % Plot waveform
+    xlabel(ax1, 'Time (s)');
+    ylabel(ax1, 'Amplitude');
+    title(ax1, 'Time Domain');
+
+    
+    % frequency domain:
+     N = length(audioData);
+     Y = fft(audioData );
+
+     magnitude = abs(Y(1:N/2)) / N; 
+ % we are makeiing sure that we get real numbers that are scaled right.because fft gives compex numbers whose real value should be taken and needs to be scaled to the right
+%Dividing by N normalizes it so the magnitude is scaled properly.
+
+
+% just like a time axis we created in the time domain we need to create a
+% frequency axis for the frequency domain.
+
+    f_axis = (0:N/2-1) * (Fs/N);
+
+ % plot:
+ plot(ax2,f_axis,magnitude)
+ xlabel(ax2,"frequency (Hz)");
+ ylabel(ax2,"Magnitude");
+ title( ax2,"Frequency spectrum");
+end
+ 
+ % 2.play audio:
+ %main function of a playaudio() function is to play the audio.
+ %but first check if the audio is empty or not if it is you need to promtp
+ %the user to upload the file first
+
+ function PlayAudio(~,~)
+    if ~isempty(player) % Check if audio was loaded
+        play(player);    % Start playback
+    else
+        msgbox('Please load an audio file first!'); % Alert user if a audio file is not selected.if the user clicks play befor uplaoding a file this message will come on there screen.
+
+    end
+end
+
+
+% 3. Pause/play function:
+% we use audioplayer() instead of sound() because sound() can not pause and
+% play so we need to be able to do it in one button.
+
+function Pause_Play(~,~)
+    % First: Check if the player exists (audio was loaded)
+    if ~isempty(player)
+        % Next: Check if the audio is currently playing
+        if strcmp(player.Running,'on')  
+            % If it's playing, then PAUSE it
+            pause(player);              
+        else
+            % If it's NOT playing (paused), then RESUME it
+            resume(player);             
+        end
+    else
+        % If there is no audio loaded yet, show a message box
+        msgbox('Please load an audio file first!');
+    end
+end 
+end 
+
+
+
+

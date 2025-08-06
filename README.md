@@ -1,5 +1,6 @@
 # Audio-Signal-Visualizer-MATLAB
 An interactive MATLAB GUI for loading, visualizing, and analyzing audio signals. The application displays audio waveforms in the time domain, computes the frequency spectrum using Fast Fourier Transform (FFT), and provides playback controls for real-time analysis.
+
 # Features
 Load Audio File: Supports .wav and .mp3 files.
 Time-Domain Visualization: Displays amplitude vs. time waveform.
@@ -7,23 +8,27 @@ Frequency-Domain Analysis: Computes and plots the spectrum using Fast Fourier Tr
 Audio Playback Controls: Play, pause, and resume audio from within the GUI.
 User-Friendly GUI: Built using MATLAB uicontrol and axes for intuitive interaction.
 
-#Requirements
-MATLAB R2021a or later
-Signal Processing Toolbox
-
-# How to Run
-Clone this repository:
-bash
-Copy
-Edit
-git clone https://github.com/<your-username>/Audio-Signal-Visualizer.git
-Open the file audio_signal_visualizer.m in MATLAB.
-
-
 # Use the GUI buttons to:
 Load Audio File
 View waveform and frequency spectrum
 Play or Pause Audio
+
+# Requirements
+MATLAB R2021a or later
+Signal Processing Toolbox
+
+
+## How to Run
+1. Open MATLAB.
+2. Clone or download this repository and navigate to the project folder in MATLAB.
+3. Open `Audio_Signal_Visualizer.m` in the MATLAB Editor.
+4. Click **Run** (or type `Audio_Signal_Visualizer` in the Command Window).
+5. In the GUI:
+   - Click **Load Audio**.
+     - Select a `.wav` file from your computer.
+     - OR click **Cancel** to use MATLAB's built-in `handel.wav`.
+6. Click **Play Audio** to play the sound.
+7. Click **Pause/Play** to toggle between pause and resume.
 
 
 ### Default Audio Option
@@ -41,7 +46,8 @@ Alternatively, you can select any .wav file of your choice when loading audio.
 
 
 # Screenshots
-[Audio_signal]
+[Audio_signal] 
+https://github.com/shirel-zoe/Audio-Signal-Visualizer-MATLAB/blob/main/AUDIO%20SIGNAL%20VISUALIZER.png
 
 
 Shirel Zoe Ponraj– Biomedical Engineering Student | Signal Processing Enthusiast

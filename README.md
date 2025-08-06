@@ -25,7 +25,23 @@ Load Audio File
 View waveform and frequency spectrum
 Play or Pause Audio
 
+
+### Default Audio Option
+This project uses MATLAB's built-in sample audio `handel`.  
+If you do not select your own `.wav` file when clicking **Load Audio**, the GUI will use `handel.wav` as a fallback.
+
+To ensure `handel.wav` is available:
+1. In MATLAB Command Window, type:
+   ```matlab
+   load handel
+   audiowrite('handel.wav', y, Fs);
+
+This will create handel.wav in your current folder.
+Alternatively, you can select any .wav file of your choice when loading audio.
+
+
 # Screenshots
-(Add screenshots of your GUI here)
+[Audio_signal]
+
 
 Shirel Zoe Ponraj– Biomedical Engineering Student | Signal Processing Enthusiast
